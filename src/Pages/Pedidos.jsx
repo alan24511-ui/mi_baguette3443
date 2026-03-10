@@ -1,222 +1,132 @@
-import { useState } from "react";
+import { useState } from "react"
+
+const menu = [
+  { nombre: "Hawaiano", precio: 75 },
+  { nombre: "Choriqueso", precio: 80 },
+  { nombre: "Salchicha", precio: 65 },
+  { nombre: "Puntas de filete", precio: 115 },
+  { nombre: "Especial", precio: 95 }
+]
 
 export default function Pedidos() {
 
-  const [producto, setProducto] = useState("Hawaiano");
-  const [cantidad, setCantidad] = useState(1);
-  const [carrito, setCarrito] = useState([]);
-  const [pedidoEnviado, setPedidoEnviado] = useState(false);
+  const [producto, setProducto] = useState(menu[0])
+  const [cantidad, setCantidad] = useState(1)
+  const [carrito, setCarrito] = useState([])
 
-  const precios = {
-    Hawaiano: 75,
-    Choriqueso: 80,
-    Salchicha: 65,
-    "Puntas de filete": 115,
-    Especial: 95
-  };
+  const agregar = () => {
+    setCarrito([...carrito, { ...producto, cantidad }])
+  }
 
-  const agregarProducto = () => {
-
-    const precio = precios[producto];
-
-    const nuevo = {
-      nombre: producto,
-      cantidad: Number(cantidad),
-      subtotal: precio * Number(cantidad)
-    };
-
-    setCarrito([...carrito, nuevo]);
-    setCantidad(1);
-  };
-
-  const total = carrito.reduce((acc, item) => acc + item.subtotal, 0);
-
-  const enviarPedido = () => {
-    if (carrito.length === 0) return;
-    setPedidoEnviado(true);
-  };
+  const total = carrito.reduce(
+    (acc, item) => acc + item.precio * item.cantidad,
+    0
+  )
 
   return (
+    <div className="min-h-screen bg-orange-50 flex items-center justify-center p-6">
 
-    <div className="min-h-screen flex justify-center items-center bg-linear-to-br from-orange-100 to-orange-50 p-6">
+      <div className="bg-white shadow-2xl rounded-3xl p-10 w-full max-w-4xl">
 
-      {/* MENSAJE DE CONFIRMACIÓN */}
+        <h1 className="text-3xl font-bold text-center text-orange-600 mb-8">
+          Haz tu pedido
+        </h1>
 
-      {pedidoEnviado && (
+        {/* formulario */}
+        <div className="grid md:grid-cols-2 gap-6">
 
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+          <input
+            placeholder="Quien recibe"
+            className="border p-3 rounded-lg"
+          />
 
-          <div className="bg-white p-10 rounded-3xl text-center shadow-2xl space-y-4">
+          <input
+            placeholder="Número de teléfono"
+            className="border p-3 rounded-lg"
+          />
 
-            <h2 className="text-4xl font-bold text-orange-500">
-              🎉 ¡Tus leños van en camino!
-            </h2>
+          <input
+            placeholder="Ubicación"
+            className="border p-3 rounded-lg"
+          />
 
-            <p className="text-gray-600">
-              Gracias por tu pedido
-            </p>
+          <input
+            placeholder="Dirección"
+            className="border p-3 rounded-lg"
+          />
+
+        </div>
+
+        <textarea
+          placeholder="Notas"
+          className="border p-3 rounded-lg w-full mt-6"
+        />
+
+        {/* selección */}
+        <div className="mt-10">
+
+          <h2 className="text-xl font-bold text-orange-600 mb-4">
+            Selecciona tus leños
+          </h2>
+
+          <div className="grid md:grid-cols-3 gap-4">
+
+            <select
+              onChange={(e) =>
+                setProducto(menu.find(p => p.nombre === e.target.value))
+              }
+              className="border p-3 rounded-lg"
+            >
+              {menu.map(p => (
+                <option key={p.nombre}>{p.nombre}</option>
+              ))}
+            </select>
+
+            <input
+              type="number"
+              min="1"
+              value={cantidad}
+              onChange={(e) => setCantidad(Number(e.target.value))}
+              className="border p-3 rounded-lg"
+            />
 
             <button
-              onClick={() => setPedidoEnviado(false)}
-              className="bg-orange-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-orange-600"
+              onClick={agregar}
+              className="bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition"
             >
-              Cerrar
+              Agregar
             </button>
 
           </div>
 
         </div>
 
-      )}
+        {/* carrito */}
+        <div className="mt-10">
 
-      {/* TARJETA */}
+          <h3 className="font-bold mb-3">
+            Tus leños
+          </h3>
 
-      <div className="bg-white w-170 rounded-3xl shadow-2xl p-12 space-y-8 border border-gray-100">
-
-        <div className="text-center space-y-2">
-
-          <h1 className="text-4xl font-bold text-orange-500">
-            MI PEDIDO
-          </h1>
-
-          <p className="text-gray-500">
-            Completa tus datos para enviarte tus leños
-          </p>
-
-        </div>
-
-        {/* DATOS */}
-
-        <div className="grid grid-cols-2 gap-6">
-
-          <input
-            placeholder="¿Quién recibe?"
-            className="border p-3 rounded-xl"
-          />
-
-          <input
-            placeholder="Número de teléfono"
-            className="border p-3 rounded-xl"
-          />
-
-        </div>
-
-        <input
-          placeholder="Ubicación / Dirección"
-          className="w-full border p-3 rounded-xl"
-        />
-
-        <textarea
-          placeholder="Notas (opcional)"
-          className="w-full border p-3 rounded-xl"
-        />
-
-        {/* PASO 2 */}
-
-        <div className="flex items-center gap-3">
-
-          <div className="w-10 h-10 bg-orange-500 text-white flex items-center justify-center rounded-full font-bold">
-            2
-          </div>
-
-          <h2 className="font-semibold text-lg">
-            Selecciona tus leños
-          </h2>
-
-        </div>
-
-        {/* SELECTOR */}
-
-        <div className="grid grid-cols-3 gap-4">
-
-          <select
-            value={producto}
-            onChange={(e) => setProducto(e.target.value)}
-            className="border p-3 rounded-xl"
-          >
-
-            <option value="Hawaiano">Hawaiano - $75</option>
-            <option value="Choriqueso">Choriqueso - $80</option>
-            <option value="Salchicha">Salchicha - $65</option>
-            <option value="Puntas de filete">Puntas de filete - $115</option>
-            <option value="Especial">Especial - $95</option>
-
-          </select>
-
-          <input
-            type="number"
-            min="1"
-            value={cantidad}
-            onChange={(e) => setCantidad(e.target.value)}
-            className="border p-3 rounded-xl text-center"
-          />
-
-          <button
-            onClick={agregarProducto}
-            className="bg-orange-500 text-white rounded-xl font-semibold hover:bg-orange-600"
-          >
-            Agregar
-          </button>
-
-        </div>
-
-        {/* CARRITO */}
-
-        <div className="bg-gray-50 rounded-2xl p-5 space-y-3 border">
-
-          {carrito.length === 0 && (
-            <p className="text-gray-400 text-center">
-              Tus leños aparecerán aquí
-            </p>
-          )}
-
-          {carrito.map((item, index) => (
-
-            <div
-              key={index}
-              className="flex justify-between"
-            >
-
-              <span>
-                {item.nombre} x{item.cantidad}
-              </span>
-
-              <span>
-                ${item.subtotal}
-              </span>
-
+          {carrito.map((item, i) => (
+            <div key={i} className="flex justify-between border-b py-2">
+              <span>{item.nombre} x{item.cantidad}</span>
+              <span>${item.precio * item.cantidad}</span>
             </div>
-
           ))}
 
-          {carrito.length > 0 && (
-
-            <div className="border-t pt-3 flex justify-between font-bold text-lg">
-
-              <span>Total</span>
-
-              <span className="text-orange-500">
-                ${total}
-              </span>
-
-            </div>
-
-          )}
+          <div className="text-right font-bold mt-4">
+            Total: ${total}
+          </div>
 
         </div>
 
-        {/* BOTON */}
-
-        <button
-          onClick={enviarPedido}
-          className="w-full bg-orange-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-orange-600"
-        >
+        <button className="mt-8 w-full bg-orange-600 text-white py-4 rounded-xl text-lg hover:bg-orange-700 transition">
           Enviar pedido
         </button>
 
       </div>
 
     </div>
-
-  );
+  )
 }
