@@ -1,4 +1,4 @@
-import HeroSlider from "../Componentes/HeroSlider"
+import HeroSlider from "../components/HeroSlider"
 
 export default function Inicio() {
   return (

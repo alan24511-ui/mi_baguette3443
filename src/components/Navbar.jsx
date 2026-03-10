@@ -9,7 +9,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
 
         <h1 className="text-orange-500 font-bold text-xl">
-          LA CASA DEL BAGUETTE
+          LA CASA DEL BAGUETTE Alan Rodriguez
         </h1>
 
         <div className="flex gap-8 text-gray-700 font-medium">
